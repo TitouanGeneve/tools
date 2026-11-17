@@ -1,11 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Une sélection d'outils numériques utiles aux étudiants en BTS SIO, avec des conseils pratiques pour bien démarrer.">
+  <title>La boîte à outils — BTS SIO</title>
+  <link rel="icon" href="logos/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Navigation principale">
+      <a class="brand" href="#accueil"><span class="brand-mark" aria-hidden="true"><img src="logos/favicon.ico" alt=""></span><span>La boîte à outils</span></a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil" aria-labelledby="titre-principal">
+      <div class="hero-inner">
+        <h1 id="titre-principal">Les bons outils.<br><span>Les bons réflexes.</span></h1>
+        <p class="hero-copy">Explore une sélection d’outils utiles en SLAM comme en SISR. Découvre à quoi ils servent, comment démarrer et où les retrouver officiellement.</p>
+        <div class="hero-stats" aria-label="À propos du catalogue">
+          <span class="stat"><strong>18</strong> outils sélectionnés</span>
+          <span class="stat"><strong>SLAM</strong> &amp; <strong>SISR</strong></span>
+          <span class="stat">Des fiches pour bien démarrer</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalogue" id="outils" aria-labelledby="titre-outils">
+      <div class="section-heading">
+        <div>
+          <h2 id="titre-outils">Trouve ton prochain outil</h2>
+          <p>Recherche par nom ou filtre par catégorie, puis ouvre une fiche pour tout savoir.</p>
+        </div>
+        <span class="result-count" id="result-count" aria-live="polite"></span>
+      </div>
+      <div class="search-wrap">
+        <label class="search-label" for="tool-search">Rechercher un outil</label>
+        <div class="search-field">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input class="search-input" id="tool-search" type="search" placeholder="Ex. GitHub, design, code…" autocomplete="off">
+        </div>
+      </div>
+      <div class="filter-list" id="filters" role="group" aria-label="Filtrer les outils par catégorie"></div>
+      <div class="tool-grid" id="tool-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Titouan Genève - BTS SIO SLAM. Licence MIT</p>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Retour en haut de page" title="Retour en haut">↑</button>
+
+  <dialog id="tool-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content" id="dialog-content"></div>
+  </dialog>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
