@@ -3,62 +3,174 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Une sélection d'outils numériques utiles aux étudiants en BTS SIO, avec des conseils pratiques pour bien démarrer.">
+  <meta name="description" content="Des outils numériques utiles aux étudiants en BTS SIO.">
   <title>La boîte à outils — BTS SIO</title>
   <link rel="icon" href="logos/favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header">
-    <nav class="nav-wrap" aria-label="Navigation principale">
-      <a class="brand" href="#accueil"><span class="brand-mark" aria-hidden="true"><img src="logos/favicon.ico" alt=""></span><span>La boîte à outils</span></a>
-    </nav>
+    <a class="brand" href="#outils">
+      <img src="logos/favicon.ico" alt="">
+      <span>La boîte à outils</span>
+    </a>
   </header>
 
-  <main id="contenu">
-    <section class="hero" id="accueil" aria-labelledby="titre-principal">
-      <div class="hero-inner">
-        <h1 id="titre-principal">Les bons outils.<br><span>Les bons réflexes.</span></h1>
-        <p class="hero-copy">Explore une sélection d’outils utiles en SLAM comme en SISR. Découvre à quoi ils servent, comment démarrer et où les retrouver officiellement.</p>
-        <div class="hero-stats" aria-label="À propos du catalogue">
-          <span class="stat"><strong>18</strong> outils sélectionnés</span>
-          <span class="stat"><strong>SLAM</strong> &amp; <strong>SISR</strong></span>
-          <span class="stat">Des fiches pour bien démarrer</span>
-        </div>
-      </div>
-    </section>
+  <main id="outils">
+    <h1>Outils</h1>
 
-    <section class="catalogue" id="outils" aria-labelledby="titre-outils">
-      <div class="section-heading">
-        <div>
-          <h2 id="titre-outils">Trouve ton prochain outil</h2>
-          <p>Recherche par nom ou filtre par catégorie, puis ouvre une fiche pour tout savoir.</p>
-        </div>
-        <span class="result-count" id="result-count" aria-live="polite"></span>
-      </div>
-      <div class="search-wrap">
-        <label class="search-label" for="tool-search">Rechercher un outil</label>
-        <div class="search-field">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <input class="search-input" id="tool-search" type="search" placeholder="Ex. GitHub, design, code…" autocomplete="off">
-        </div>
-      </div>
-      <div class="filter-list" id="filters" role="group" aria-label="Filtrer les outils par catégorie"></div>
-      <div class="tool-grid" id="tool-grid" aria-live="polite"></div>
-    </section>
+    <div class="filters" role="search">
+      <label for="tool-search">Rechercher</label>
+      <input id="tool-search" type="search" placeholder="Nom ou description">
+
+      <label for="tool-category">Catégorie</label>
+      <select id="tool-category">
+        <option value="">Toutes</option>
+        <option>Code &amp; apprentissage</option>
+        <option>Design</option>
+        <option>Documentation</option>
+        <option>Éditeurs &amp; IDE</option>
+        <option>Gestion de projet</option>
+        <option>Versioning</option>
+        <option>Web &amp; hébergement</option>
+      </select>
+    </div>
+
+    <p id="empty-state" role="status" hidden>Aucun outil trouvé.</p>
+    <div class="tool-grid" id="tool-grid">
+      <article class="tool-card" data-category="Design">
+        <img src="logos/figma.svg" alt="">
+        <p class="category">Design</p>
+        <h2>Figma</h2>
+        <p>Conçois des interfaces et des prototypes interactifs directement dans le navigateur. Collabore en temps réel et partage facilement tes maquettes.</p>
+        <a href="https://www.figma.com" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Code &amp; apprentissage">
+        <img src="logos/codewars.svg" alt="">
+        <p class="category">Code &amp; apprentissage</p>
+        <h2>Codewars</h2>
+        <p>Entraîne-toi à programmer avec des défis appelés kata, classés par langage et difficulté.</p>
+        <a href="https://www.codewars.com" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Code &amp; apprentissage">
+        <img src="logos/csharp.svg" alt="">
+        <p class="category">Code &amp; apprentissage</p>
+        <h2>Microsoft C#</h2>
+        <p>Découvre C#, un langage moderne de l’écosystème .NET avec tutoriels et documentation officielle.</p>
+        <a href="https://dotnet.microsoft.com/fr-fr/languages/csharp" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Documentation">
+        <img src="logos/markdown.svg" alt="">
+        <p class="category">Documentation</p>
+        <h2>Syntaxe Markdown</h2>
+        <p>Apprends à mettre en forme des README, notes et documentations techniques avec une syntaxe légère.</p>
+        <a href="https://www.markdownguide.org" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Web &amp; hébergement">
+        <img src="logos/formspree.svg" alt="">
+        <p class="category">Web &amp; hébergement</p>
+        <h2>Formspree</h2>
+        <p>Reçois les messages d’un formulaire de site statique sans installer de serveur.</p>
+        <a href="https://formspree.io" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Code &amp; apprentissage">
+        <img src="logos/github.svg" alt="">
+        <p class="category">Code &amp; apprentissage</p>
+        <h2>GitHub Education</h2>
+        <p>Découvre les ressources et avantages proposés aux étudiants et aux enseignants éligibles.</p>
+        <a href="https://education.github.com" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Éditeurs &amp; IDE">
+        <img src="logos/visualstudio.svg" alt="">
+        <p class="category">Éditeurs &amp; IDE</p>
+        <h2>Visual Studio</h2>
+        <p>Un environnement de développement intégré, particulièrement adapté à .NET et C#.</p>
+        <a href="https://visualstudio.microsoft.com/fr" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Éditeurs &amp; IDE">
+        <img src="logos/vscode.svg" alt="">
+        <p class="category">Éditeurs &amp; IDE</p>
+        <h2>Visual Studio Code</h2>
+        <p>Un éditeur de code personnalisable avec extensions, terminal intégré et outils Git.</p>
+        <a href="https://code.visualstudio.com" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Éditeurs &amp; IDE">
+        <img src="logos/notepadplusplus.svg" alt="">
+        <p class="category">Éditeurs &amp; IDE</p>
+        <h2>Notepad++</h2>
+        <p>Un éditeur de texte et de code léger pour Windows, avec coloration syntaxique et onglets.</p>
+        <a href="https://notepad-plus-plus.org" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Versioning">
+        <img src="logos/gitlab.svg" alt="">
+        <p class="category">Versioning</p>
+        <h2>GitLab</h2>
+        <p>Une plateforme Git avec dépôts, tickets, demandes de fusion et automatisation CI/CD.</p>
+        <a href="https://gitlab.com" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Versioning">
+        <img src="logos/codeberg.svg" alt="">
+        <p class="category">Versioning</p>
+        <h2>Codeberg</h2>
+        <p>Une forge collaborative à but non lucratif pour héberger des dépôts Git et contribuer à des projets libres.</p>
+        <a href="https://codeberg.org" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Web &amp; hébergement">
+        <img src="logos/gettech.ico" alt="">
+        <p class="category">Web &amp; hébergement</p>
+        <h2>Domaines .tech</h2>
+        <p>Choisis un nom de domaine en .tech et relie-le à ton site ou à ton hébergeur.</p>
+        <a href="https://get.tech" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Web &amp; hébergement">
+        <img src="logos/namecheap.svg" alt="">
+        <p class="category">Web &amp; hébergement</p>
+        <h2>Namecheap</h2>
+        <p>Enregistre des noms de domaine et gère leur configuration DNS et leur hébergement.</p>
+        <a href="https://www.namecheap.com" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Web &amp; hébergement">
+        <img src="logos/namecom.ico" alt="">
+        <p class="category">Web &amp; hébergement</p>
+        <h2>Name.com</h2>
+        <p>Recherche des domaines disponibles et configure leur gestion DNS.</p>
+        <a href="https://www.name.com" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Gestion de projet">
+        <img src="logos/trello.svg" alt="">
+        <p class="category">Gestion de projet</p>
+        <h2>Trello</h2>
+        <p>Organise un projet avec des tableaux, des listes et des cartes de tâches.</p>
+        <a href="https://trello.com" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Versioning">
+        <img src="logos/git.svg" alt="">
+        <p class="category">Versioning</p>
+        <h2>Git</h2>
+        <p>Un système de gestion de versions distribué pour conserver l’historique d’un projet.</p>
+        <a href="https://git-scm.com" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Versioning">
+        <img src="logos/github.svg" alt="">
+        <p class="category">Versioning</p>
+        <h2>GitHub Desktop</h2>
+        <p>Utilise GitHub et Git avec une interface graphique pour gérer les changements et commits.</p>
+        <a href="https://desktop.github.com" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+      <article class="tool-card" data-category="Versioning">
+        <img src="logos/github.svg" alt="">
+        <p class="category">Versioning</p>
+        <h2>GitHub</h2>
+        <p>Héberge des dépôts Git, suis les changements et collabore sur des projets.</p>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">Site officiel</a>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer">
     <p>© 2026 Titouan Genève - BTS SIO SLAM. Licence MIT</p>
   </footer>
 
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="Retour en haut de page" title="Retour en haut">↑</button>
-
-  <dialog id="tool-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-content" id="dialog-content"></div>
-  </dialog>
-
-  <script src="script.js" defer></script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>
